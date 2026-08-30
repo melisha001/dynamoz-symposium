@@ -23,7 +23,7 @@ const staffData = {
 const events = [
   { id: 1, title: "CODE RELAY", type: "technical", poster: "assets/coderelayfinal.jpg", description: "Collaborative coding battle. Pass the baton and debug under pressure.", maxTeam: 2 },
   { id: 2, title: "ARTIFY", type: "technical", poster: "assets/artify.jpg", description: "UI/UX & Graphic Designing event. Unleash your creative digital canvas.", maxTeam: 1 },
-  { id: 3, title: "IDEATHON", type: "technical", poster: "assets/ideathon.jpg", description: "Idea presentation battle. Pitch your innovative solutions to complex problems.", maxTeam: 2 },
+  { id: 3, title: "IDEATHON", type: "technical", poster: "assets/Ideathon.png", description: "Idea presentation battle. Pitch your innovative solutions to complex problems.", maxTeam: 2 },
   { id: 4, title: "TECH QUIZ", type: "technical", poster: "assets/techquiz.jpg", description: "Test your depth across core computing, tech trivia, and geek lore.", maxTeam: 2 },
   { id: 5, title: "MISSION IMPOSSIBLE", type: "non-technical", poster: "assets/mission.jpg", description: "High-adrenaline tactical non-technical obstacle quest.", maxTeam: 1 },
   { id: 6, title: "UNSCRIPT", type: "non-technical", poster: "assets/unscript.jpg", description: "Improvised speaking and impromptu creative expression.", maxTeam: 1 },

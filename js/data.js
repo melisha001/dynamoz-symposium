@@ -21,21 +21,21 @@ const staffData = {
 };
 
 const events = [
-  { id: 1, title: "CODE RELAY", type: "technical", poster: "assets/dummy1.jpg", description: "Collaborative coding battle. Pass the baton and debug under pressure.", maxTeam: 2 },
+  { id: 1, title: "CODE RELAY", type: "technical", poster: "assets/coderelayfinal.jpg", description: "Collaborative coding battle. Pass the baton and debug under pressure.", maxTeam: 2 },
   { id: 2, title: "ARTIFY", type: "technical", poster: "assets/artify.jpg", description: "UI/UX & Graphic Designing event. Unleash your creative digital canvas.", maxTeam: 1 },
   { id: 3, title: "IDEATHON", type: "technical", poster: "assets/ideathon.jpg", description: "Idea presentation battle. Pitch your innovative solutions to complex problems.", maxTeam: 2 },
-  { id: 4, title: "TECH QUIZ", type: "technical", poster: "assets/dummy2.jpg", description: "Test your depth across core computing, tech trivia, and geek lore.", maxTeam: 2 },
+  { id: 4, title: "TECH QUIZ", type: "technical", poster: "assets/techquiz.jpg", description: "Test your depth across core computing, tech trivia, and geek lore.", maxTeam: 2 },
   { id: 5, title: "MISSION IMPOSSIBLE", type: "non-technical", poster: "assets/mission.jpg", description: "High-adrenaline tactical non-technical obstacle quest.", maxTeam: 1 },
   { id: 6, title: "UNSCRIPT", type: "non-technical", poster: "assets/unscript.jpg", description: "Improvised speaking and impromptu creative expression.", maxTeam: 1 },
-  { id: 7, title: "MATHALETICS", type: "non-technical", poster: "assets/dummy3.jpg", description: "Logical puzzles, mathematical sprints, and analytical agility tests.", maxTeam: 2 },
-  { id: 8, title: "VISUAL VOICE", type: "non-technical", poster: "assets/dummy4.jpg", description: "Memes, visual connection puzzles, and cinematic cue guessing.", maxTeam: 2 }
+  { id: 7, title: "MATHALETICS", type: "non-technical", poster: "assets/Mathaletics.png", description: "Logical puzzles, mathematical sprints, and analytical agility tests.", maxTeam: 2 },
+  { id: 8, title: "VISUAL VOICE", type: "non-technical", poster: "assets/Visualvoice.png", description: "Memes, visual connection puzzles, and cinematic cue guessing.", maxTeam: 2 }
 ];
 
 // "About" section — short highlight chips shown under the intro copy.
 // Icon names must match the Lucide icon set (https://lucide.dev/icons).
 const aboutHighlights = [
   { icon: "cpu", title: "8 Flagship Events", desc: "A mix of technical and non-technical events across the day." },
-  { icon: "award", title: "Certificates for All", desc: "E-certificates issued to every participant, prizes for winners." },
+  { icon: "award", title: "Certificates for All", desc: "Certificates issued to every participant, prizes for winners." },
   { icon: "users", title: "Open Participation", desc: "Open to CSE and other engineering department students." },
   { icon: "graduation-cap", title: "Expert Judges", desc: "Events reviewed by faculty and industry mentors." }
 ];
@@ -58,8 +58,8 @@ const contactInfo = {
   phone: "+91 98765 43210",
   coordinators: [
     { name: "Dr. R. Ramesh", role: "Staff Coordinator", phone: "+91 98765 43210" },
-    { name: "Sri Jainthu", role: "Student Coordinator", phone: "+91 91234 56789" },
-    { name: "Jaeyanthi", role: "Student Coordinator", phone: "+91 90123 45678" }
+    { name: "Sri Jainthu K", role: "Student Coordinator", phone: "+91 91234 56789" },
+    { name: "Lino A", role: "Student Coordinator", phone: "+91 90123 45678" }
   ],
   socials: [
     { icon: "instagram", label: "Instagram", url: "#" },

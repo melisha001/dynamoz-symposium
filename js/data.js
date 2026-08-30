@@ -58,8 +58,8 @@ const contactInfo = {
   phone: "+91 98765 43210",
   coordinators: [
     { name: "Dr. R. Ramesh", role: "Staff Coordinator", phone: "+91 98765 43210" },
-    { name: "Sri Jainthu K", role: "Student Coordinator", phone: "+91 91234 56789" },
-    { name: "Lino A", role: "Student Coordinator", phone: "+91 90123 45678" }
+    { name: "Sri Jainthu K", role: "Student Coordinator", phone: "+91 93613 66897" },
+    { name: "Lino A", role: "Student Coordinator", phone: "+91 89039 27933" }
   ],
   socials: [
     { icon: "instagram", label: "Instagram", url: "#" },

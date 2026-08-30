@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYNAMOZ '26 | Technical Symposium — Dept. of CSE, UCE Nagercoil</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="relative min-h-screen selection:bg-green-600 selection:text-white">
+
+  <!-- Ambient background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="ambient-glow-1 absolute -top-20 -left-20 w-[350px] md:w-[500px] h-[350px] md:h-[500px] rounded-full heartbeat-bg-pulse"></div>
+    <div class="ambient-glow-2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full heartbeat-bg-pulse" style="animation-delay: 1.1s;"></div>
+    <div class="absolute inset-0 cyber-grid grid-drift opacity-70"></div>
+    <div class="scan-line" style="animation-delay: 0s;"></div>
+    <div class="scan-line" style="animation-delay: 3.5s;"></div>
+    <div class="pulse-ring"></div>
+    <div class="pulse-ring" style="animation-delay: 1.5s;"></div>
+    <div class="pulse-ring" style="animation-delay: 3s;"></div>
+    <div id="ember-field" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Full-screen activation flash + energy rings, triggered on "Enter" -->
+  <div id="ignite-flash"></div>
+  <div class="realm-hex"></div>
+  <div class="realm-hex fire2"></div>
+  <div class="realm-hex fire3"></div>
+
+  <!-- INTRO -->
+  <div id="intro-screen" class="fixed inset-0 z-50 bg-[#030305] flex flex-col justify-center items-center overflow-hidden transition-all duration-1000 px-4 text-center">
+    <div class="relative z-10 text-center flex flex-col items-center">
+      <p class="text-green-500 font-bold tracking-[0.2em] uppercase text-xs mb-1">University College of Engineering, Nagercoil</p>
+      <p class="text-gray-400 font-semibold tracking-wider text-[11px] mb-4">Department of Computer Science and Engineering</p>
+
+      <div id="intro-logo" class="relative w-36 h-36 md:w-44 md:h-44 bg-black/90 border-2 border-green-500 rounded-full flex items-center justify-center cursor-pointer group my-3 backdrop-blur-md d-logo-anim logo-breath overflow-visible">
+        <div class="logo-aura pointer-events-none"></div>
+        <div class="logo-orbit-ring pointer-events-none"></div>
+        <div class="logo-orbit pointer-events-none"><span class="logo-orbit-dot"></span></div>
+        <div class="logo-orbit logo-orbit-2 pointer-events-none"><span class="logo-orbit-dot dot-gold"></span></div>
+        <img src="assets/dynamoz-emblem.jpg" alt="DYNAMOZ '26 Emblem" class="logo-img w-[90%] h-[90%] group-hover:scale-110 transition duration-500">
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-black text-white tracking-widest my-4 title-flicker main-glow">
+        DYNAMOZ <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-500 via-emerald-400 to-white">'26</span>
+      </h1>
+      <h2 class="text-sm md:text-lg font-black tracking-[0.22em] text-transparent bg-clip-text text-shimmer-tagline uppercase fade-up mb-2" style="animation-delay: 0.25s;">
+        Innovate. Ignite. Inspire.
+      </h2>
+      <p class="text-gray-400 text-xs tracking-widest uppercase fade-up mb-2" style="animation-delay: 0.4s;">Technical Symposium &middot; Dept. of CSE</p>
+
+      <button id="enter-btn" type="button" class="cyber-btn cyber-btn-green btn-animatic fade-up mt-2 py-3.5 px-8 uppercase tracking-[0.2em] text-xs font-black flex items-center gap-2">
+        <span>ENTER THE REALM</span>
+        <i data-lucide="zap" class="w-4 h-4 text-white animate-bounce"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content" class="opacity-0 transition-opacity duration-1000 relative z-10">
+    <nav class="flex justify-between items-center p-4 sm:p-6 border-b border-green-900/40 backdrop-blur-md bg-black/80 sticky top-0 z-40">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-green-950/80 border border-green-500 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.6)] d-pulse-anim overflow-hidden">
+          <img src="assets/dynamoz-emblem.jpg" alt="DYNAMOZ '26" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-widest text-green-500 leading-none">DYNAMOZ '26</h1>
+          <p class="text-[9px] text-gray-400 font-bold tracking-wider">Dept Of CSE</p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6 text-[11px] font-bold uppercase tracking-widest text-gray-400">
+        <a href="#about" class="hover:text-green-400 transition">About</a>
+        <a href="#events" class="hover:text-green-400 transition">Events</a>
+        <a href="#guidelines" class="hover:text-green-400 transition">Guidelines</a>
+        <a href="#contact" class="hover:text-green-400 transition">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:block text-[10px] text-gray-400 uppercase tracking-widest font-mono bg-neutral-900/90 border border-green-900/50 px-3 py-1.5 rounded">
+          UCE NAGERCOIL
+        </div>
+        <button id="hero-register-btn" type="button" class="cyber-btn cyber-btn-green px-4 py-2 uppercase font-bold text-[10px] tracking-widest flex items-center gap-2">
+          <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Register</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="cyber-btn cyber-btn-dark w-9 h-9 flex md:hidden items-center justify-center flex-none">
+          <i data-lucide="menu" id="mobile-menu-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden flex-col text-[11px] font-bold uppercase tracking-widest text-gray-300 bg-black/95 border-b border-green-900/40 backdrop-blur-md sticky top-[64px] z-30">
+      <a href="#about" class="mobile-menu-link px-6 py-3 border-b border-neutral-900 hover:text-green-400 hover:bg-green-950/20 transition">About</a>
+      <a href="#events" class="mobile-menu-link px-6 py-3 border-b border-neutral-900 hover:text-green-400 hover:bg-green-950/20 transition">Events</a>
+      <a href="#guidelines" class="mobile-menu-link px-6 py-3 border-b border-neutral-900 hover:text-green-400 hover:bg-green-950/20 transition">Guidelines</a>
+      <a href="#contact" class="mobile-menu-link px-6 py-3 hover:text-green-400 hover:bg-green-950/20 transition">Contact</a>
+    </div>
+
+    <section id="about" class="py-8 sm:py-12 text-center px-4">
+      <div class="inline-block border border-green-500/60 bg-green-950/40 px-4 py-1 rounded-full mb-3 shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+        <span class="text-green-400 font-bold tracking-widest uppercase text-[11px]">University College of Engineering, Nagercoil</span>
+      </div>
+      <h1 class="text-4xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-500 via-emerald-400 to-white my-2 tracking-tight drop-shadow-[0_0_25px_rgba(34,197,94,0.8)] animatic-text-pulse">
+        DYNAMOZ '26
+      </h1>
+
+      <div class="my-3">
+        <h2 class="text-lg sm:text-2xl font-black tracking-[0.255em] text-transparent bg-clip-text text-shimmer-tagline uppercase">
+          Innovate. Ignite. Inspire.
+        </h2>
+      </div>
+
+      <p id="display-symp-desc" class="text-gray-300 max-w-2xl mx-auto mb-6 text-sm sm:text-base tracking-wide italic">
+        A Technical Symposium organized by the Department of Computer Science &amp; Engineering, University College of Engineering, Nagercoil.
+      </p>
+
+      <div class="max-w-xl mx-auto my-6 p-4 bg-neutral-950/90 border border-green-500/40 rounded-lg shadow-[0_0_25px_rgba(34,197,94,0.25)] backdrop-blur">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3 border-b border-neutral-800 pb-3 mb-3">
+          <div class="flex items-center gap-2 text-green-500 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Symposium Date: <strong id="display-symp-date" class="text-white text-sm">Sep 21, 2026</strong></span>
+          </div>
+          <div class="flex items-center gap-2 text-green-400 text-xs font-bold uppercase tracking-wider bg-green-950/50 border border-green-800/60 px-3 py-1 rounded-full">
+            <i data-lucide="clock" class="w-3.5 h-3.5 animate-spin"></i>
+            <span>Reg. Deadline: <strong id="display-deadline" class="text-white">Sep 10, 2026</strong></span>
+          </div>
+        </div>
+
+        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-2">Event Countdown</p>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-black/80 border border-neutral-800 p-2 rounded">
+            <span id="timer-days" class="text-xl sm:text-2xl font-black text-green-500 block">00</span>
+            <span class="text-[9px] text-gray-400 uppercase font-bold">Days</span>
+          </div>
+          <div class="bg-black/80 border border-neutral-800 p-2 rounded">
+            <span id="timer-hours" class="text-xl sm:text-2xl font-black text-green-500 block">00</span>
+            <span class="text-[9px] text-gray-400 uppercase font-bold">Hours</span>
+          </div>
+          <div class="bg-black/80 border border-neutral-800 p-2 rounded">
+            <span id="timer-mins" class="text-xl sm:text-2xl font-black text-green-500 block">00</span>
+            <span class="text-[9px] text-gray-400 uppercase font-bold">Mins</span>
+          </div>
+          <div class="bg-black/80 border border-neutral-800 p-2 rounded">
+            <span id="timer-secs" class="text-xl sm:text-2xl font-black text-green-500 block">00</span>
+            <span class="text-[9px] text-gray-400 uppercase font-bold">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mt-6 text-left">
+        <div class="p-4 border-l-4 border-green-500 bg-neutral-900/80 backdrop-blur rounded-r-md border-y border-r border-neutral-800 shadow-lg">
+          <p class="text-[10px] text-green-500 font-bold uppercase tracking-widest">HOD of CSE</p>
+          <p id="display-hod" class="text-base font-bold text-white tracking-wide">Dr. K. L. Neela</p>
+          <p id="display-hod-desc" class="text-xs text-gray-400 mt-2 leading-relaxed border-t border-neutral-800/80 pt-2">
+            Heading the CSE Department with a vision for technical excellence.
+          </p>
+        </div>
+
+        <div class="p-4 border-l-4 border-green-500 bg-neutral-900/80 backdrop-blur rounded-r-md border-y border-r border-neutral-800 shadow-lg">
+          <p class="text-[10px] text-green-500 font-bold uppercase tracking-widest">Staff Coordinator</p>
+          <p id="display-coordinator" class="text-base font-bold text-white tracking-wide">Dr. R. Ramesh</p>
+          <p id="display-coord-desc" class="text-xs text-gray-400 mt-2 leading-relaxed border-t border-neutral-800/80 pt-2">
+            Coordinating all event operations and activities.
+          </p>
+        </div>
+      </div>
+      <div id="about-highlights" class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION (Updated to Vertical Card Grid) -->
+    <section id="events" class="max-w-6xl mx-auto py-6 px-4">
+      <div class="flex justify-center flex-wrap gap-3 mb-8">
+        <button id="tab-all" type="button" class="cyber-btn cyber-btn-dark px-5 sm:px-8 py-2.5 uppercase font-bold text-xs tracking-widest flex items-center gap-2">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> All Events
+        </button>
+        <button id="tab-tech" type="button" class="cyber-btn cyber-btn-green px-5 sm:px-8 py-2.5 uppercase font-bold text-xs tracking-widest flex items-center gap-2">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Technical
+        </button>
+        <button id="tab-nontech" type="button" class="cyber-btn cyber-btn-dark px-5 sm:px-8 py-2.5 uppercase font-bold text-xs tracking-widest flex items-center gap-2">
+          <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i> Non-Technical
+        </button>
+      </div>
+
+      <!-- Grid configured for Altruixx style aspect ratio -->
+      <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      </div>
+    </section>
+
+    <section id="guidelines" class="max-w-4xl mx-auto py-10 px-4">
+      <div class="text-center mb-8">
+        <p class="text-green-500 font-bold uppercase tracking-widest text-[11px] mb-1">Before You Register</p>
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">Participant Guidelines</h2>
+      </div>
+      <ol id="guidelines-list" class="space-y-3">
+      </ol>
+    </section>
+
+    <section id="contact" class="max-w-5xl mx-auto py-10 px-4">
+      <div class="text-center mb-8">
+        <p class="text-green-500 font-bold uppercase tracking-widest text-[11px] mb-1">Get in Touch</p>
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">Contact Us</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-5 bg-neutral-950/90 border border-green-500/30 rounded-lg shadow-[0_0_20px_rgba(34,197,94,0.15)] space-y-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-4 h-4 text-green-500 mt-0.5 flex-none"></i>
+            <p id="contact-address" class="text-sm text-gray-300 leading-relaxed"></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <i data-lucide="mail" class="w-4 h-4 text-green-500 flex-none"></i>
+            <a id="contact-email" href="#" class="text-sm text-gray-300 hover:text-green-400 transition"></a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i data-lucide="phone" class="w-4 h-4 text-green-500 flex-none"></i>
+            <a id="contact-phone" href="#" class="text-sm text-gray-300 hover:text-green-400 transition"></a>
+          </div>
+          <a id="contact-map-link" href="#" target="_blank" rel="noopener" class="cyber-btn cyber-btn-outline w-full py-2 uppercase text-[10px] tracking-wider text-center font-bold flex items-center justify-center gap-2">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i> View on Map
+          </a>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="text-[10px] text-gray-500 uppercase tracking-widest">Follow</span>
+            <div id="contact-socials" class="flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <div id="contact-coordinators" class="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-green-900/30 mt-4">
+      <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <div class="w-8 h-8 rounded-full overflow-hidden border border-green-700/60 flex-none">
+              <img src="assets/dynamoz-emblem.jpg" alt="DYNAMOZ '26" class="w-full h-full object-cover">
+            </div>
+            <h3 class="text-lg font-black tracking-widest text-green-500">DYNAMOZ '26</h3>
+          </div>
+          <p class="text-xs text-gray-500 mt-2 leading-relaxed">Technical Symposium by the Department of Computer Science &amp; Engineering, University College of Engineering, Nagercoil.</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-3">Quick Links</p>
+          <div class="flex flex-col gap-2 text-xs text-gray-400">
+            <a href="#about" class="hover:text-green-400 transition">About</a>
+            <a href="#events" class="hover:text-green-400 transition">Events</a>
+            <a href="#guidelines" class="hover:text-green-400 transition">Guidelines</a>
+            <a href="#contact" class="hover:text-green-400 transition">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-3">Stay Connected</p>
+          <div id="footer-socials" class="flex items-center gap-2"></div>
+        </div>
+      </div>
+      <div class="text-center py-6 px-4 border-t border-green-900/20 text-gray-500 text-xs tracking-wide">
+        <p>&copy; 2026 DYNAMOZ &middot; Department of Computer Science &amp; Engineering, UCE Nagercoil</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- REGISTRATION DISCLAIMER MODAL -->
+  <div id="register-modal-backdrop">
+    <div class="register-modal w-full max-w-sm bg-neutral-950 border border-green-500/50 rounded-lg shadow-[0_0_40px_rgba(34,197,94,0.35)] p-6 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-950/70 border border-green-500 flex items-center justify-center d-pulse-anim">
+        <i data-lucide="external-link" class="w-6 h-6 text-green-400"></i>
+      </div>
+      <h3 class="text-lg font-black tracking-widest text-white uppercase mb-2">Leaving DYNAMOZ '26</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        You're about to open the official Google Form to register
+        <span id="register-modal-event" class="text-green-400 font-semibold"></span>.
+        Please keep your college ID, department, and team details ready before you continue.
+      </p>
+      <p class="text-gray-500 text-[11px] mt-3">Registrations close on <span id="register-modal-deadline" class="text-green-500 font-bold">Sep 10, 2026</span>.</p>
+      <div class="flex gap-3 mt-6">
+        <button id="register-modal-cancel" type="button" class="cyber-btn cyber-btn-dark flex-1 py-2.5 uppercase text-[11px] font-bold tracking-wider">Cancel</button>
+        <button id="register-modal-confirm" type="button" class="cyber-btn cyber-btn-green flex-1 py-2.5 uppercase text-[11px] font-bold tracking-wider">Continue to Form</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

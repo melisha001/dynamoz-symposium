@@ -1,0 +1,669 @@
+/* ==========================================================================
+   DYNAMOZ '26 — Technical Symposium | Dept. of CSE, UCE Nagercoil
+   Complete Stylesheet (Large Poster & Altruixx Style Card Layout)
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: #030305;
+  color: #ffffff;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* --------------------------------------------------------------------
+   Ambient Background & Glow Effects
+   -------------------------------------------------------------------- */
+
+.cyber-grid {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(34, 197, 94, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 197, 94, 0.08) 1px, transparent 1px);
+}
+
+.ambient-glow-1 {
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.25) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(60px);
+}
+
+.ambient-glow-2 {
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.2) 0%, rgba(0,0,0,0) 70%);
+  filter: blur(80px);
+}
+
+.green-glow-heavy {
+  box-shadow: 0 0 50px rgba(34, 197, 94, 0.8), inset 0 0 25px rgba(22, 163, 74, 0.5);
+}
+
+@keyframes gridDrift { 
+  0% { background-position: 0 0; } 
+  100% { background-position: 50px 50px; } 
+}
+.grid-drift { 
+  animation: gridDrift 6s linear infinite; 
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.scan-line {
+  position: absolute; left: 0; width: 100%; height: 180px;
+  background: linear-gradient(to bottom, rgba(34,197,94,0) 0%, rgba(34,197,94,0.10) 50%, rgba(34,197,94,0) 100%);
+  animation: scanSweep 7s linear infinite;
+}
+
+@keyframes emberRise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+}
+.ember {
+  position: absolute; bottom: -20px; width: 4px; height: 4px; border-radius: 9999px;
+  background: #4ade80; box-shadow: 0 0 12px 3px rgba(74,222,128,0.85);
+  animation: emberRise linear infinite;
+}
+
+/* --------------------------------------------------------------------
+   Altruixx Style Full-Height Event Poster Cards
+   -------------------------------------------------------------------- */
+
+.dance-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(10, 15, 26, 0.85);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  backdrop-filter: blur(12px);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Skip rendering work for cards that are off-screen — this is what
+     stops the scroll stutter through the events grid on mobile. */
+  content-visibility: auto;
+  contain-intrinsic-size: 0 560px;
+}
+
+.dance-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(74, 222, 128, 0.7);
+  box-shadow: 0 20px 45px rgba(34, 197, 94, 0.3);
+}
+
+/* Big Vertical Image Container — sized to the poster's own aspect ratio
+   so the full poster is always visible instead of getting cropped. */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4; /* standard poster ratio */
+  overflow: hidden;
+  background-color: #030704;
+}
+
+.dance-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important; /* Full poster-a full ah kaatum, crop aagadhu */
+  object-position: center !important;
+  transition: transform 0.5s ease;
+}
+
+.dance-card:hover img {
+  transform: scale(1.05); /* Smooth Hover Zoom Effect */
+}
+
+/* Card Content Area */
+.card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  background: linear-gradient(180deg, rgba(10,15,26,0.95) 0%, rgba(5,8,15,1) 100%);
+}
+
+.card-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------
+   Buttons Setup
+   -------------------------------------------------------------------- */
+
+.cyber-btn {
+  position: relative;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  border: none;
+}
+
+.cyber-btn-green {
+  background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
+  color: #ffffff;
+  border: 1px solid #4ade80;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+.cyber-btn-green:hover {
+  box-shadow: 0 0 25px rgba(74, 222, 128, 0.9);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.cyber-btn-dark {
+  background: rgba(15, 15, 18, 0.9);
+  color: #9ca3af;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.cyber-btn-dark:hover {
+  color: #ffffff;
+  border-color: #22c55e;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
+}
+
+/* --------------------------------------------------------------------
+   Modal Overlay
+   -------------------------------------------------------------------- */
+
+#register-modal-backdrop {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(2, 6, 4, 0.85);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+#register-modal-backdrop.open { 
+  display: flex; 
+}
+
+
+
+.no-scroll { 
+  overflow: hidden; 
+}
+
+/* --------------------------------------------------------------------
+   Mobile performance tuning (visual output stays the same, just cheaper
+   for phone GPUs to render — heavy blur/backdrop-filter is the #1 cause
+   of scroll lag on mobile).
+   -------------------------------------------------------------------- */
+.dance-card,
+.ember,
+.pulse-ring {
+  contain: layout paint;
+}
+
+@media (max-width: 768px) {
+  .ambient-glow-1 { filter: blur(36px); }
+  .ambient-glow-2 { filter: blur(48px); }
+  /* backdrop-filter is one of the most expensive things a phone GPU can
+     paint, especially on a scrolling grid of cards. Background is already
+     ~85% opaque so dropping the blur on mobile looks basically identical. */
+  .dance-card { backdrop-filter: none; }
+  .pulse-ring { animation-duration: 4.5s; }
+}
+
+@keyframes pulseRingExpandMobile {
+  0%   { width: 10px; height: 10px; margin: -5px 0 0 -5px; opacity: 0.7; }
+  100% { width: 700px; height: 700px; margin: -350px 0 0 -350px; opacity: 0; }
+}
+@media (max-width: 768px) {
+  .pulse-ring { animation-name: pulseRingExpandMobile; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember, .grid-drift, .scan-line, .logo-breath, .logo-aura,
+  .title-flicker, .main-glow, .text-shimmer-tagline, .animatic-text-pulse,
+  .btn-animatic::after, .heartbeat-bg-pulse, .pulse-ring,
+  .logo-orbit-ring, .logo-orbit {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Logo emblem (shared everywhere the DYNAMOZ badge appears)
+   ========================================================================== */
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes logoBreath {
+  0%, 100% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.45), inset 0 0 14px rgba(34, 197, 94, 0.25); }
+  50%      { box-shadow: 0 0 42px rgba(74, 222, 128, 0.85), inset 0 0 24px rgba(74, 222, 128, 0.5); }
+}
+.logo-breath {
+  animation: logoBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes auraSpin {
+  to { transform: rotate(360deg); }
+}
+.logo-aura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(74,222,128,0.55) 22%, transparent 45%, rgba(134,239,172,0.45) 70%, transparent 100%);
+  filter: blur(9px);
+  animation: auraSpin 5s linear infinite;
+  z-index: 0;
+}
+
+/* Infinity-stone style orbit — a crisp rotating ring plus two small
+   glowing "stones" circling the logo, clockwise. */
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+.logo-orbit-ring {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(134, 239, 172, 0.95);
+  border-right-color: rgba(74, 222, 128, 0.35);
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.7));
+  animation: orbitSpin 4.5s linear infinite;
+  z-index: 0;
+}
+.logo-orbit {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  z-index: 2;
+  animation: orbitSpin 6s linear infinite;
+}
+.logo-orbit-2 {
+  inset: -38px;
+  animation-duration: 9s;
+}
+.logo-orbit-dot {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 12px 3px rgba(134, 239, 172, 0.9);
+}
+.logo-orbit-dot.dot-gold {
+  background: #fef3c7;
+  box-shadow: 0 0 12px 3px rgba(253, 224, 71, 0.85);
+}
+
+@keyframes dLogoEntrance {
+  0%   { opacity: 0; transform: scale(0.55) rotate(-18deg); }
+  60%  { opacity: 1; transform: scale(1.08) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.d-logo-anim {
+  animation: dLogoEntrance 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes dPulseGlow {
+  0%, 100% { box-shadow: 0 0 14px rgba(34, 197, 94, 0.55); }
+  50%      { box-shadow: 0 0 26px rgba(74, 222, 128, 0.9); }
+}
+.d-pulse-anim {
+  animation: dPulseGlow 2.2s ease-in-out infinite;
+}
+
+/* Fired right before the intro screen hands off to the main site */
+.igniting {
+  animation: logoIgniteBurst 0.55s ease-in forwards !important;
+}
+@keyframes logoIgniteBurst {
+  0%   { transform: scale(1); filter: brightness(1); }
+  55%  { transform: scale(1.35); filter: brightness(2.1) saturate(1.4); }
+  100% { transform: scale(0.15); opacity: 0; filter: brightness(2.6); }
+}
+
+/* ==========================================================================
+   Intro copy animation (title, tagline, staggered fade-ups)
+   ========================================================================== */
+
+@keyframes titleFlicker {
+  0%, 19%, 21%, 23%, 54%, 56%, 100% { opacity: 1; }
+  20%, 22%, 55% { opacity: 0.5; }
+}
+.title-flicker {
+  animation: titleFlicker 4.5s ease-in-out infinite;
+  animation-delay: 1.1s;
+}
+
+@keyframes mainGlowPulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(34,197,94,0.5)); }
+  50%      { filter: drop-shadow(0 0 26px rgba(74,222,128,0.9)); }
+}
+.main-glow {
+  animation: mainGlowPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  opacity: 0;
+  animation: fadeUpIn 0.8s ease forwards;
+}
+
+/* Shimmering gradient sweep across the "Innovate. Ignite. Inspire." tagline */
+.text-shimmer-tagline {
+  background-image: linear-gradient(90deg, #14532d 0%, #4ade80 20%, #ecfdf5 40%, #4ade80 60%, #14532d 80%, #4ade80 100%);
+  background-size: 260% auto;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerMove 3.2s linear infinite;
+}
+@keyframes shimmerMove {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+
+@keyframes textPulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(34,197,94,0.5)); }
+  50%      { filter: drop-shadow(0 0 28px rgba(74,222,128,0.85)); }
+}
+.animatic-text-pulse {
+  animation: textPulseGlow 3s ease-in-out infinite;
+}
+
+/* Sheen sweep across the Enter / primary buttons */
+.btn-animatic {
+  position: relative;
+  overflow: hidden;
+}
+.btn-animatic::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  animation: btnSheen 2.6s ease-in-out infinite;
+}
+@keyframes btnSheen {
+  0%       { left: -60%; }
+  55%, 100% { left: 130%; }
+}
+
+.cyber-btn-outline {
+  background: transparent;
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+}
+.cyber-btn-outline:hover {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: #4ade80;
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+}
+
+/* ==========================================================================
+   Ambient background life (blobs + expanding rings)
+   ========================================================================== */
+
+@keyframes heartbeatPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 0.9; transform: scale(1.12); }
+}
+.heartbeat-bg-pulse {
+  animation: heartbeatPulse 4.5s ease-in-out infinite;
+}
+
+.pulse-ring {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 10px; height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  border-radius: 50%;
+  animation: pulseRingExpand 4.5s ease-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes pulseRingExpand {
+  0%   { width: 10px; height: 10px; margin: -5px 0 0 -5px; opacity: 0.7; }
+  100% { width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: 0; }
+}
+
+/* ==========================================================================
+   ENERGETIC GREEN TRANSITION — intro screen -> main site
+   ========================================================================== */
+
+#ignite-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: radial-gradient(circle, rgba(224,255,224,0.95) 0%, rgba(74,222,128,0.9) 22%, rgba(20,83,45,0.45) 52%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.25);
+}
+#ignite-flash.fire {
+  animation: igniteFlash 0.8s ease-out forwards;
+}
+@keyframes igniteFlash {
+  0%   { opacity: 0; transform: scale(0.25); }
+  14%  { opacity: 1; transform: scale(1.15); }
+  45%  { opacity: 0.9; transform: scale(1.7); }
+  100% { opacity: 0; transform: scale(2.8); }
+}
+
+.realm-hex {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 130px; height: 130px;
+  margin: -65px 0 0 -65px;
+  border: 2px solid rgba(74, 222, 128, 0.85);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 75;
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.6), inset 0 0 20px rgba(74, 222, 128, 0.3);
+}
+.realm-hex.fire {
+  animation: hexBurst 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.realm-hex.fire2.fire {
+  animation-delay: 0.08s;
+  border-color: rgba(134, 239, 172, 0.85);
+}
+.realm-hex.fire3.fire {
+  animation-delay: 0.16s;
+  border-color: rgba(21, 128, 61, 0.85);
+}
+@keyframes hexBurst {
+  0%   { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  18%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(7) rotate(200deg); }
+}
+
+/* Radial burst embers spawned by JS on activation (see main.js spawnBurstEmbers) */
+.ember-burst {
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 5px; height: 5px;
+  border-radius: 9999px;
+  background: #86efac;
+  box-shadow: 0 0 14px 4px rgba(134, 239, 172, 0.9);
+  z-index: 78;
+  pointer-events: none;
+  animation: emberBurstFly 0.95s ease-out forwards;
+}
+@keyframes emberBurstFly {
+  0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.25); opacity: 0; }
+}
+
+/* Brief brightness kick as the main site powers on.
+   IMPORTANT: this used to animate `filter` on #main-content directly, which
+   forces the browser to repaint the ENTIRE page tree (header, hero, every
+   event card) every frame for a full second — right while the ignite burst
+   is also animating. That's what caused the stutter/flicker on enter.
+   Same visual flash, done as a cheap compositor-only overlay instead. */
+.powered-up {
+  position: relative;
+}
+.powered-up::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle, rgba(210,255,220,0.55) 0%, rgba(74,222,128,0.25) 40%, transparent 75%);
+  pointer-events: none;
+  animation: poweredUpFlash 0.7s ease-out forwards;
+}
+@keyframes poweredUpFlash {
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Event card hover polish (poster shine sweep + glowing title)
+   ========================================================================== */
+
+.card-image-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.dance-card:hover .card-image-wrapper::after {
+  transform: translateX(120%);
+}
+
+.dance-card h3 {
+  transition: color 0.3s ease, text-shadow 0.3s ease, letter-spacing 0.3s ease;
+}
+.dance-card:hover h3 {
+  color: #4ade80;
+  text-shadow: 0 0 16px rgba(74, 222, 128, 0.6);
+  letter-spacing: 0.04em;
+}
+
+.dance-card .register-btn {
+  transition: all 0.3s ease;
+}
+.dance-card:hover .register-btn {
+  box-shadow: 0 0 22px rgba(74, 222, 128, 0.7);
+}
+/* ==========================================================================
+   MOBILE FLICKER FIX
+   Phones repaint the whole page whenever an animated `filter`, blurred glow
+   or `content-visibility` block enters/leaves the viewport while scrolling —
+   that is what shows up as flickering. Below we keep the desktop look intact
+   but make the phone render a stable, composited frame.
+   ========================================================================== */
+@media (max-width: 900px), (hover: none) {
+  /* 1. content-visibility makes cards pop in/out blank while scrolling. */
+  .dance-card {
+    content-visibility: visible;
+    contain: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* 2. Animated filter / drop-shadow = full-page repaint every frame. */
+  .main-glow,
+  .animatic-text-pulse,
+  .logo-breath,
+  .d-pulse-anim,
+  .heartbeat-bg-pulse,
+  .title-flicker {
+    animation: none !important;
+    filter: none;
+  }
+  .main-glow,
+  .animatic-text-pulse {
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.55);
+  }
+  .logo-breath {
+    box-shadow: 0 0 26px rgba(34, 197, 94, 0.55), inset 0 0 16px rgba(34, 197, 94, 0.3);
+  }
+
+  /* 3. Full-screen overlay animations that constantly invalidate layers. */
+  .pulse-ring,
+  .scan-line,
+  .btn-animatic::after {
+    display: none !important;
+  }
+  .ember {
+    animation-duration: 14s !important;
+  }
+  .logo-aura {
+    filter: blur(7px);
+  }
+
+  /* 4. Hover states stick after a tap on touch screens and cause the
+        card to jump/redraw. Keep them for real pointers only. */
+  .dance-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(34, 197, 94, 0.25);
+  }
+  .dance-card:hover img {
+    transform: none;
+  }
+  .dance-card:hover .card-image-wrapper::after {
+    transform: translateX(-120%);
+  }
+  .dance-card:hover h3 {
+    color: inherit;
+    text-shadow: none;
+    letter-spacing: normal;
+  }
+  .dance-card:hover .register-btn {
+    box-shadow: none;
+  }
+
+  /* 5. Stabilise layers: stops the 1px shimmer/tearing during momentum scroll. */
+  .dance-card,
+  .card-image-wrapper,
+  .dance-card img {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* 6. Mobile URL bar resizing 100vh mid-scroll re-lays out the hero. */
+  .min-h-screen,
+  #intro-screen {
+    min-height: 100svh;
+  }
+}
